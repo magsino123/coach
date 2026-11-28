@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Coach Mags AI" />
-  <title>Coach Mags AI • Personalized Student Mentor</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="VAsaBukid VA" />
+  <title>30-Day VA Roadmap by VAsaBukid • By Elizabeth Dimaano</title>
+
+  <!-- Apple Touch Icon (Inline SVG Data URI for iOS Home Screen) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231b4332'/%3E%3Ccircle cx='90' cy='90' r='74' fill='%232d6a4f' stroke='%23d8f3dc' stroke-width='4'/%3E%3Ctext x='90' y='78' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='800' font-size='26'%3E30-DAY%3C/text%3E%3Ctext x='90' y='112' text-anchor='middle' fill='%2395d5b2' font-family='Arial, sans-serif' font-weight='800' font-size='32'%3EVA%3C/text%3E%3Ctext x='90' y='136' text-anchor='middle' fill='%23d8f3dc' font-family='Arial, sans-serif' font-weight='600' font-size='13'%3EVAsaBukid%3C/text%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,43 +25,43 @@
 
   <!-- Dynamic Inline PWA Manifest & Service Worker Setup -->
   <script>
-    (function setupSimulatedPWA() {
+    (function setupPWA() {
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231b4332'/%3E%3Ccircle cx='256' cy='256' r='210' fill='%232d6a4f' stroke='%23d8f3dc' stroke-width='10'/%3E%3Ctext x='256' y='220' text-anchor='middle' fill='%23ffffff' font-family='Arial, sans-serif' font-weight='800' font-size='68'%3E30-DAY%3C/text%3E%3Ctext x='256' y='315' text-anchor='middle' fill='%2395d5b2' font-family='Arial, sans-serif' font-weight='800' font-size='96'%3EVA%3C/text%3E%3Ctext x='256' y='380' text-anchor='middle' fill='%23d8f3dc' font-family='Arial, sans-serif' font-weight='600' font-size='36'%3EVAsaBukid%3C/text%3E%3C/svg%3E";
+
       const manifestData = {
-        name: "Coach Mags AI - Student Study & Career Mentor",
-        short_name: "Coach Mags",
-        description: "Personalized AI coaching experience for focused exam prep and skill mastery.",
+        name: "30-Day VA Roadmap by VAsaBukid",
+        short_name: "VAsaBukid VA",
+        description: "Your personalized Taglish or English AI coach by Elizabeth Dimaano for becoming a client-ready Virtual Assistant in 30 days.",
         start_url: "./",
         display: "standalone",
-        background_color: "#f8fafc",
-        theme_color: "#1e1b4b",
-        orientation: "portrait",
+        background_color: "#ffffff",
+        theme_color: "#1b4332",
+        orientation: "portrait-primary",
         icons: [
-          {
-            src: "https://placehold.co/192x192/1e1b4b/ffffff?text=CM",
-            sizes: "192x192",
-            type: "image/png"
-          },
-          {
-            src: "https://placehold.co/512x512/1e1b4b/ffffff?text=Coach+Mags",
-            sizes: "512x512",
-            type: "image/png"
-          }
+          { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
         ]
       };
 
       window.__PWA_MANIFEST__ = manifestData;
 
       try {
-        const stringManifest = JSON.stringify(manifestData);
-        const blob = new Blob([stringManifest], { type: "application/json" });
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
         const manifestURL = URL.createObjectURL(blob);
         const link = document.createElement("link");
         link.rel = "manifest";
         link.href = manifestURL;
         document.head.appendChild(link);
       } catch (err) {
-        console.warn("Manifest blob generation fallback:", err);
+        console.warn("Manifest generation note:", err);
       }
+
+      // Capture native Android/Desktop install prompt
+      window.deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        window.deferredInstallPrompt = e;
+      });
     })();
   </script>
 
@@ -70,19 +73,29 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
-              950: '#1e1b4b',
+            bukid: {
+              50: '#f2f8f5',
+              100: '#dfeee6',
+              200: '#bfe0d0',
+              500: '#40916c',
+              600: '#2d6a4f',
+              700: '#1b4332',
+              800: '#143326',
+              900: '#0d2219',
+            },
+            gpt: {
+              sidebar: '#f9f9f9',
+              hover: '#ececec',
+              pill: '#f4f4f4',
+              pillHover: '#eaeaea',
+              border: '#e5e5e5',
+              text: '#0d0d0d',
+              muted: '#676767'
             }
           },
           boxShadow: {
-            'app': '0 25px 50px -12px rgba(15, 23, 42, 0.22)',
-            'soft': '0 2px 10px rgba(15, 23, 42, 0.04)',
+            'composer': '0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)',
+            'popover': '0 10px 30px -5px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05)',
           }
         }
       }
@@ -90,7 +103,6 @@
   </script>
 
   <style>
-    /* Custom Utilities for Native Mobile Feel */
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
@@ -100,11 +112,28 @@
       height: 100%;
       margin: 0;
       padding: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0d0d0d;
+      background-color: #ffffff;
       overscroll-behavior-y: none;
     }
 
-    /* Hide Scrollbars cleanly while keeping scrollability */
+    /* Clean subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.24);
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -113,1075 +142,1202 @@
       scrollbar-width: none;
     }
 
-    /* Safe Area Insets for iOS Notch & Home Indicator */
+    /* iOS Safe Area Insets */
     .pt-safe {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-top: max(0.5rem, env(safe-area-inset-top));
     }
     .pb-safe {
-      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
 
-    /* Typing Indicator Bounce */
-    @keyframes typingDot {
-      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    /* Smooth animations */
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-enter {
+      animation: fadeInScale 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
       30% { transform: translateY(-4px); opacity: 1; }
     }
-    .typing-dot:nth-child(1) { animation: typingDot 1.3s infinite ease-in-out 0s; }
-    .typing-dot:nth-child(2) { animation: typingDot 1.3s infinite ease-in-out 0.2s; }
-    .typing-dot:nth-child(3) { animation: typingDot 1.3s infinite ease-in-out 0.4s; }
+    .typing-dot:nth-child(1) { animation: pulseDot 1.2s infinite ease-in-out 0s; }
+    .typing-dot:nth-child(2) { animation: pulseDot 1.2s infinite ease-in-out 0.18s; }
+    .typing-dot:nth-child(3) { animation: pulseDot 1.2s infinite ease-in-out 0.36s; }
 
-    /* Smooth Tab View Transition */
-    .tab-view {
-      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Tactile Button Press */
-    .tactile:active {
-      transform: scale(0.97);
+    /* Auto-growing textarea */
+    textarea {
+      field-sizing: content;
     }
   </style>
 </head>
-<body class="bg-slate-200/80 text-slate-900 flex items-center justify-center min-h-[100dvh] sm:p-4 md:p-6">
+<body class="h-[100dvh] w-full overflow-hidden flex bg-white text-gpt-text antialiased">
 
-  <!-- Desktop Background Decorative Context (Hidden on mobile) -->
-  <div class="hidden lg:flex fixed left-8 bottom-8 flex-col gap-1.5 text-slate-500 text-xs max-w-xs pointer-events-none">
-    <div class="inline-flex items-center gap-1.5 font-semibold text-slate-700">
-      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-      Standalone PWA Viewport
-    </div>
-    <p class="leading-relaxed">Simulated mobile app frame (max 480px). Resize to mobile width for full-bleed native display.</p>
-  </div>
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-black/35 backdrop-blur-[1px] z-30 md:hidden transition-opacity"></div>
 
-  <!-- MAIN APP SHELL (Full screen on mobile, centered phone frame on desktop/tablet) -->
-  <div id="app-shell" class="relative w-full h-[100dvh] sm:h-[840px] sm:max-h-[92dvh] sm:max-w-[440px] bg-slate-50 sm:rounded-[2.25rem] sm:border-[6px] sm:border-slate-900 shadow-app flex flex-col overflow-hidden">
-
-    <!-- PWA INSTALL BANNER (Dismissible top banner) -->
-    <div id="pwa-install-banner" class="bg-gradient-to-r from-brand-950 via-indigo-900 to-brand-900 text-white px-4 py-2.5 pt-safe flex items-center justify-between gap-2.5 border-b border-indigo-800/60 shrink-0 transition-all duration-300 z-30">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-emerald-400">
-          <i class="ph-fill ph-sparkle text-lg"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-xs font-semibold truncate">Install Coach Mags App</p>
-          <p class="text-[11px] text-indigo-200 truncate">Offline notes & instant home screen access</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openInstallModal()" class="tactile bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-full shadow-sm transition">
-          Install App
-        </button>
-        <button onclick="dismissInstallBanner()" aria-label="Dismiss install banner" class="tactile p-1.5 text-indigo-300 hover:text-white rounded-full">
-          <i class="ph ph-x text-sm"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- =========================================================
-         VIEW 1: AI COACH CHAT TAB (Primary View)
-         ========================================================= -->
-    <section id="view-chat" class="tab-view flex-1 flex flex-col min-h-0 bg-slate-50">
-      <!-- Coach Persona Header -->
-      <header class="bg-white border-b border-slate-200/80 px-4 py-3 flex items-center justify-between gap-2 shrink-0 z-10 shadow-soft">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="relative shrink-0">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-950 to-indigo-700 text-white flex items-center justify-center font-bold text-base shadow-sm">
-              <i class="ph-fill ph-robot text-xl text-indigo-200"></i>
-            </div>
-            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" title="Online & Ready"></span>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-sm font-bold text-slate-900 truncate">Coach Mags</h1>
-              <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-indigo-50 text-indigo-700 rounded-md border border-indigo-100">AI Mentor</span>
-            </div>
-            <p class="text-[11px] text-slate-500 truncate">Study & Career Mentor • Active Memory</p>
-          </div>
-        </div>
-
-        <!-- Personalized Student Context Pill -->
-        <button onclick="switchTab('plan')" class="tactile shrink-0 flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 border border-emerald-200/80 px-2.5 py-1 rounded-full text-[11px] font-semibold transition" title="View Study Goal">
-          <i class="ph-fill ph-target text-emerald-600 text-xs"></i>
-          <span class="max-w-[110px] truncate">Mastery & Exam Prep</span>
-        </button>
-      </header>
-
-      <!-- Chat Message Stream -->
-      <div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-4 no-scrollbar scroll-smooth">
-        <!-- Date / Context Divider -->
-        <div class="flex justify-center">
-          <span class="text-[11px] font-medium text-slate-400 bg-slate-200/60 px-3 py-1 rounded-full">
-            Today • Personalized Coaching Session
-          </span>
-        </div>
-
-        <!-- Coach Initial Greeting -->
-        <div class="flex items-end gap-2.5">
-          <div class="w-7 h-7 rounded-xl bg-brand-950 text-indigo-200 flex items-center justify-center shrink-0 mb-0.5">
-            <i class="ph-fill ph-sparkle text-sm"></i>
-          </div>
-          <div class="max-w-[82%] space-y-1">
-            <div class="bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-soft">
-              <p>Kamusta, <span class="font-semibold text-indigo-950">Jamie</span>! 👋 Welcome back to your personal study space.</p>
-              <p class="mt-1.5">Based on your last quiz, you're at <span class="font-semibold text-emerald-600">84% readiness</span> overall, though <span class="font-medium text-slate-900 underline decoration-amber-400 decoration-2">Organic Mechanisms</span> needs a quick 10-minute review before Friday.</p>
-              <p class="mt-1.5">How do you want to tackle today's session?</p>
-            </div>
-            <span class="text-[10px] text-slate-400 pl-1">Coach Mags • 9:41 AM</span>
-          </div>
-        </div>
-
-        <!-- Sample Student Message -->
-        <div class="flex items-end justify-end gap-2">
-          <div class="max-w-[80%] space-y-1 flex flex-col items-end">
-            <div class="bg-brand-950 text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-sm">
-              Can we do a quick warm-up on SN1 vs SN2 reactions? I always mix up the solvent effects.
-            </div>
-            <span class="text-[10px] text-slate-400 pr-1">You • 9:42 AM</span>
-          </div>
-        </div>
-
-        <!-- Sample Coach Structured Response -->
-        <div class="flex items-end gap-2.5">
-          <div class="w-7 h-7 rounded-xl bg-brand-950 text-indigo-200 flex items-center justify-center shrink-0 mb-0.5">
-            <i class="ph-fill ph-sparkle text-sm"></i>
-          </div>
-          <div class="max-w-[84%] space-y-1">
-            <div class="bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-soft">
-              <p class="font-semibold text-indigo-950 mb-1">Great focus area! Here is the golden rule:</p>
-              <ul class="space-y-1.5 text-[13px] text-slate-700">
-                <li class="flex items-start gap-1.5">
-                  <span class="text-emerald-600 font-bold">•</span>
-                  <span><strong>SN1 (2 steps):</strong> Loves <em>Polar Protic</em> solvents (H₂O, ROH) to stabilize the carbocation intermediate.</span>
-                </li>
-                <li class="flex items-start gap-1.5">
-                  <span class="text-indigo-600 font-bold">•</span>
-                  <span><strong>SN2 (1 step):</strong> Loves <em>Polar Aprotic</em> solvents (Acetone, DMSO) so the nucleophile stays "naked" and reactive.</span>
-                </li>
-              </ul>
-              <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="text-slate-500">Ready for a 1-question check?</span>
-                <button onclick="sendQuickPrompt('Quiz me on SN1 vs SN2 right now!')" class="font-semibold text-indigo-600 hover:text-indigo-800">Start Quiz →</button>
-              </div>
-            </div>
-            <span class="text-[10px] text-slate-400 pl-1">Coach Mags • 9:42 AM</span>
-          </div>
-        </div>
-
-        <!-- Typing Indicator (Hidden by default) -->
-        <div id="typing-indicator" class="hidden items-end gap-2.5">
-          <div class="w-7 h-7 rounded-xl bg-brand-950 text-indigo-200 flex items-center justify-center shrink-0">
-            <i class="ph-fill ph-sparkle text-sm"></i>
-          </div>
-          <div class="bg-white border border-slate-200/80 rounded-2xl rounded-bl-sm px-4 py-3 shadow-soft flex items-center gap-1.5">
-            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick-Reply Prompt Chips + Message Composer -->
-      <div class="bg-white border-t border-slate-200/80 pt-2 pb-2.5 px-3 shrink-0">
-        <!-- Horizontal Scrollable Chips -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
-          <button onclick="sendQuickPrompt('Quiz me on my weak topics')" class="tactile shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200/70 text-xs font-medium transition">
-            <i class="ph-fill ph-lightning text-indigo-600"></i>
-            Quiz me on my weak topics
-          </button>
-          <button onclick="sendQuickPrompt('Review today\'s goal')" class="tactile shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200/70 text-xs font-medium transition">
-            <i class="ph-fill ph-check-circle text-emerald-600"></i>
-            Review today's goal
-          </button>
-          <button onclick="sendQuickPrompt('Explain simply with an analogy')" class="tactile shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-200 text-xs font-medium transition">
-            <i class="ph-fill ph-lightbulb text-amber-500"></i>
-            Explain simply
-          </button>
-        </div>
-
-        <!-- Input Form -->
-        <form id="chat-form" onsubmit="handleSendMessage(event)" class="flex items-center gap-2">
-          <div class="flex-1 relative flex items-center">
-            <input
-              id="chat-input"
-              type="text"
-              autocomplete="off"
-              placeholder="Ask Coach Alex anything..."
-              class="w-full bg-slate-100/90 focus:bg-white text-slate-900 placeholder-slate-400 text-sm rounded-2xl pl-4 pr-10 py-2.5 border border-slate-200/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 outline-none transition"
-            />
-            <button type="button" onclick="sendQuickPrompt('Give me a 2-minute motivation boost!')" title="Quick Voice/Boost" class="absolute right-2.5 text-slate-400 hover:text-indigo-600 p-1">
-              <i class="ph ph-sparkle text-lg"></i>
-            </button>
-          </div>
-          <button
-            type="submit"
-            aria-label="Send message"
-            class="tactile w-10 h-10 rounded-2xl bg-brand-950 hover:bg-indigo-900 text-white flex items-center justify-center shrink-0 shadow-sm transition"
-          >
-            <i class="ph-fill ph-paper-plane-right text-base"></i>
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 2: MY PROGRESS TAB
-         ========================================================= -->
-    <section id="view-progress" class="tab-view hidden flex-1 overflow-y-auto no-scrollbar px-4 py-4 space-y-4 bg-slate-50">
-      <!-- Top Header -->
+  <!-- =========================================================
+       COLLAPSIBLE LEFT SIDEBAR (ChatGPT Style)
+       ========================================================= -->
+  <aside id="app-sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-[272px] bg-gpt-sidebar border-r border-gpt-border flex flex-col justify-between transform -translate-x-full md:translate-x-0 transition-transform duration-250 ease-out shrink-0 h-[100dvh]">
+    
+    <!-- Top Sidebar Controls -->
+    <div class="p-3 pt-safe flex flex-col gap-2">
       <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">My Progress</h2>
-          <p class="text-xs text-slate-500">Updated live from your coaching sessions</p>
-        </div>
-        <!-- Streak Badge -->
-        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-2xl shadow-soft">
-          <i class="ph-fill ph-fire text-amber-500 text-lg"></i>
-          <div>
-            <span class="text-sm font-extrabold text-slate-900">12</span>
-            <span class="text-[11px] font-semibold text-amber-800 ml-0.5">Day Streak</span>
-          </div>
-        </div>
+        <button onclick="toggleSidebar(false)" aria-label="Close sidebar" class="p-2 rounded-xl text-gpt-muted hover:text-gpt-text hover:bg-gpt-hover transition">
+          <i class="ph ph-sidebar-simple text-xl"></i>
+        </button>
+
+        <button onclick="startNewChat()" title="New Coaching Session" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-gpt-text hover:bg-gpt-hover transition">
+          <i class="ph ph-note-pencil text-lg"></i>
+          <span>New Chat</span>
+        </button>
       </div>
 
-      <!-- Exam Readiness Score Card (Circular Ring + Stats) -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft flex items-center gap-4">
-        <!-- SVG Progress Ring -->
-        <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-          <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" stroke="#e2e8f0" stroke-width="10" fill="none" />
-            <circle
-              id="readiness-ring"
-              cx="50" cy="50" r="40"
-              stroke="#10b981"
-              stroke-width="10"
-              stroke-linecap="round"
-              fill="none"
-              stroke-dasharray="251.2"
-              stroke-dashoffset="40.19"
-              class="transition-all duration-700 ease-out"
-            />
+      <!-- Primary GPT Brand Shortcut -->
+      <button onclick="startNewChat()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-white border border-gpt-border/80 shadow-2xs hover:bg-gpt-hover/60 transition text-left">
+        <div class="w-7 h-7 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-bukid-700 text-white shadow-2xs">
+          <!-- Custom VAsaBukid Mini Emblem -->
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="32" fill="#1B4332"/>
+            <path d="M12 44C20 36 28 38 36 42C44 46 50 40 54 36V54H12V44Z" fill="#40916C"/>
+            <circle cx="44" cy="20" r="5" fill="#F4D35E"/>
+            <text x="32" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="13">30D</text>
           </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span id="readiness-percent" class="text-xl font-extrabold text-slate-900">84%</span>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">Ready</span>
-          </div>
-        </div>
-
-        <div class="flex-1 min-w-0 space-y-1.5">
-          <div class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-            <i class="ph-bold ph-trend-up"></i> +6.5% this week
-          </div>
-          <h3 class="text-sm font-bold text-slate-900">Exam & Mastery Readiness</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            You've mastered <span class="font-semibold text-slate-700">14 of 18</span> core modules. Keep completing daily milestones!
-          </p>
-        </div>
-      </div>
-
-      <!-- Topic Mastery Breakdown -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3.5">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-slate-900">Topic Mastery Breakdown</h3>
-          <span class="text-[11px] font-medium text-slate-400">4 Core Areas</span>
-        </div>
-
-        <!-- Topic 1 -->
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-xs">
-            <span class="font-semibold text-slate-800">Thermodynamics & Kinetics</span>
-            <span class="font-bold text-emerald-600">92%</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-emerald-500 rounded-full" style="width: 92%"></div>
-          </div>
-        </div>
-
-        <!-- Topic 2 -->
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-xs">
-            <span class="font-semibold text-slate-800">Analytical Problem Solving</span>
-            <span class="font-bold text-emerald-600">88%</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-emerald-500 rounded-full" style="width: 88%"></div>
-          </div>
-        </div>
-
-        <!-- Topic 3 -->
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-xs">
-            <span class="font-semibold text-slate-800">Data Structures & Logic</span>
-            <span class="font-bold text-indigo-600">79%</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-indigo-600 rounded-full" style="width: 79%"></div>
-          </div>
-        </div>
-
-        <!-- Topic 4 (Weak Area Highlight) -->
-        <div class="space-y-1.5 pt-1">
-          <div class="flex justify-between items-center text-xs">
-            <div class="flex items-center gap-1.5">
-              <span class="font-semibold text-slate-800">Organic Mechanisms</span>
-              <span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Focus Area</span>
-            </div>
-            <span class="font-bold text-amber-600">64%</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-amber-500 rounded-full" style="width: 64%"></div>
-          </div>
-          <button onclick="practiceWeakTopic()" class="tactile mt-1.5 w-full py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-            <i class="ph-bold ph-chat-circle-text"></i> Practice with Coach Alex
-          </button>
-        </div>
-      </div>
-
-      <!-- Recent Session Takeaways -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
-        <h3 class="text-sm font-bold text-slate-900">Recent Coach Takeaways</h3>
-        <div class="space-y-2.5">
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="ph-bold ph-check"></i>
-            </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-800">Faster recall on rate laws</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">Reduced average answer time from 55s to 28s in yesterday's drill.</p>
-            </div>
-          </div>
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="ph-bold ph-bookmark-simple"></i>
-            </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-800">Key Mnemonic Saved</p>
-              <p class="text-[11px] text-slate-500 mt-0.5">"Aprotic = No H-bonds = Nucleophile stays free for SN2."</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 3: STUDY PLAN TAB
-         ========================================================= -->
-    <section id="view-plan" class="tab-view hidden flex-1 overflow-y-auto no-scrollbar px-4 py-4 space-y-4 bg-slate-50">
-      <!-- Header -->
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">Today's Study Plan</h2>
-          <p class="text-xs text-slate-500">Adaptive milestones curated by Coach Alex</p>
-        </div>
-        <button onclick="addCustomTaskPrompt()" class="tactile inline-flex items-center gap-1 bg-brand-950 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm">
-          <i class="ph-bold ph-plus"></i> Add Task
-        </button>
-      </div>
-
-      <!-- Dynamic Daily Completion Banner -->
-      <div class="bg-gradient-to-br from-brand-950 to-indigo-900 text-white rounded-3xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-indigo-300">Daily Target</span>
-            <h3 id="plan-summary-text" class="text-base font-bold mt-0.5">2 of 4 Milestones Done</h3>
-          </div>
-          <div id="plan-percent-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-extrabold text-sm">
-            50%
-          </div>
-        </div>
-        <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-          <div id="plan-progress-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 50%"></div>
-        </div>
-        <p id="plan-encouragement" class="text-xs text-indigo-200">
-          Halfway there! Complete the SN1/SN2 drill to boost your readiness score.
-        </p>
-      </div>
-
-      <!-- Interactive Checklist Container -->
-      <div id="study-checklist" class="space-y-2.5">
-        <!-- Rendered dynamically via JavaScript -->
-      </div>
-
-      <!-- Smart Coach Tip Card -->
-      <div class="bg-indigo-50/90 border border-indigo-200/70 rounded-2xl p-3.5 flex items-start gap-3">
-        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
-          <i class="ph-fill ph-brain text-lg"></i>
-        </div>
-        <div class="text-xs space-y-1">
-          <p class="font-bold text-indigo-950">Spaced Repetition Active</p>
-          <p class="text-indigo-800/90 leading-relaxed">
-            Checking off tasks updates your AI Coach memory so tomorrow's warm-up focuses only on what's pending.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 4: PROFILE & PWA READINESS TAB
-         ========================================================= -->
-    <section id="view-profile" class="tab-view hidden flex-1 overflow-y-auto no-scrollbar px-4 py-4 space-y-4 bg-slate-50">
-      <!-- Student Profile Card -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft flex items-center gap-3.5">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shadow-sm shrink-0">
-          JM
         </div>
         <div class="min-w-0 flex-1">
-          <h2 class="text-base font-bold text-slate-900 truncate">Jamie Morales</h2>
-          <p class="text-xs text-slate-500 truncate">BS Chemistry • Exam Prep Track</p>
-          <div class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">
-            <i class="ph-fill ph-crown text-amber-500"></i> Standalone Student Plan
-          </div>
+          <p class="text-xs font-semibold text-gpt-text truncate">30-Day VA Roadmap</p>
+          <p class="text-[10px] text-gpt-muted truncate">by VAsaBukid</p>
         </div>
-      </div>
+      </button>
 
-      <!-- Coaching Persona Preferences -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft space-y-3">
-        <h3 class="text-sm font-bold text-slate-900">AI Coaching Style</h3>
-        <div class="grid grid-cols-3 gap-2" id="persona-selector">
-          <button onclick="selectCoachTone(this, 'Socratic')" class="tone-btn tactile p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-center transition">
-            <i class="ph-fill ph-compass text-indigo-600 text-lg block mx-auto mb-1"></i>
-            <span class="text-xs font-bold text-indigo-950 block">Socratic</span>
-          </button>
-          <button onclick="selectCoachTone(this, 'Direct')" class="tone-btn tactile p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-center transition">
-            <i class="ph-fill ph-lightning text-slate-500 text-lg block mx-auto mb-1"></i>
-            <span class="text-xs font-semibold text-slate-700 block">Direct</span>
-          </button>
-          <button onclick="selectCoachTone(this, 'Encouraging')" class="tone-btn tactile p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-center transition">
-            <i class="ph-fill ph-heart text-slate-500 text-lg block mx-auto mb-1"></i>
-            <span class="text-xs font-semibold text-slate-700 block">Supportive</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Developer / PWA Readiness Inspector Card -->
-      <div class="bg-slate-900 text-slate-100 rounded-3xl p-4 shadow-soft space-y-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <i class="ph-fill ph-device-mobile-camera text-emerald-400 text-lg"></i>
-            <h3 class="text-sm font-bold text-white">PWA Readiness & Diagnostics</h3>
-          </div>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Installable
+      <!-- Compact 30-Day VA Progress Tracker Widget -->
+      <div onclick="openRoadmapModal()" class="mt-1 cursor-pointer p-3 rounded-2xl bg-bukid-50 border border-bukid-200/80 hover:border-bukid-500/50 transition group">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold text-bukid-700 flex items-center gap-1">
+            <i class="ph-fill ph-plant text-bukid-500 text-sm"></i>
+            <span id="sidebar-day-label">Day 4 of 30</span>
+          </span>
+          <span id="sidebar-readiness-pct" class="text-[11px] font-extrabold text-bukid-700 bg-white px-2 py-0.5 rounded-full border border-bukid-200">
+            25% Ready
           </span>
         </div>
+        <div class="w-full h-1.5 bg-bukid-200/70 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-bukid-600 rounded-full transition-all duration-500" style="width: 25%"></div>
+        </div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-bukid-700 font-medium">
+          <span id="sidebar-tasks-count">4/16 milestones done</span>
+          <span class="group-hover:translate-x-0.5 transition-transform font-semibold">Open →</span>
+        </div>
+      </div>
+    </div>
 
-        <div class="space-y-2 text-xs">
-          <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
-            <span class="text-slate-400">manifest.json</span>
-            <span class="font-mono text-emerald-400 font-semibold">Valid (standalone)</span>
+    <!-- Scrollable Chat History List -->
+    <div class="flex-1 overflow-y-auto px-3 py-2 space-y-4">
+      <div>
+        <p class="px-2.5 text-[11px] font-semibold text-gpt-muted mb-1">Today</p>
+        <div id="history-today" class="space-y-0.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div>
+        <p class="px-2.5 text-[11px] font-semibold text-gpt-muted mb-1">Previous 7 Days</p>
+        <div id="history-previous" class="space-y-0.5">
+          <button onclick="loadPresetHistory('Choosing My First VA Niche (Admin vs SMM)')" class="w-full text-left px-2.5 py-2 rounded-xl text-xs text-gpt-text hover:bg-gpt-hover truncate transition">
+            Choosing My First VA Niche (Admin vs SMM)
+          </button>
+          <button onclick="loadPresetHistory('Taglish Discovery Call Script Practice')" class="w-full text-left px-2.5 py-2 rounded-xl text-xs text-gpt-text hover:bg-gpt-hover truncate transition">
+            Taglish Discovery Call Script Practice
+          </button>
+          <button onclick="loadPresetHistory('Upwork & OLJ Profile Headline Audit')" class="w-full text-left px-2.5 py-2 rounded-xl text-xs text-gpt-text hover:bg-gpt-hover truncate transition">
+            Upwork & OLJ Profile Headline Audit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Footer: Install PWA + Student VA Profile -->
+    <div class="p-3 pb-safe border-t border-gpt-border space-y-1.5 bg-gpt-sidebar">
+      <button onclick="openInstallModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-bukid-700 bg-bukid-50 hover:bg-bukid-100 border border-bukid-200/80 transition">
+        <i class="ph-fill ph-device-mobile-camera text-base text-bukid-600"></i>
+        <span class="flex-1 text-left">Install App (PWA)</span>
+        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-bukid-600 text-white">iOS/Android</span>
+      </button>
+
+      <div class="flex items-center justify-between px-2 py-1.5 rounded-xl hover:bg-gpt-hover transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-bukid-700 text-white font-bold text-xs flex items-center justify-center shrink-0">
+            VA
           </div>
-          <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
-            <span class="text-slate-400">Service Worker</span>
-            <span id="sw-status-text" class="font-mono text-emerald-400 font-semibold">Active • Cache Ready</span>
-          </div>
-          <div class="flex items-center justify-between py-1.5 border-b border-slate-800">
-            <span class="text-slate-400">Display Mode</span>
-            <span id="display-mode-text" class="font-mono text-indigo-300">browser / standalone-ready</span>
-          </div>
-          <div class="flex items-center justify-between py-1">
-            <span class="text-slate-400">iOS / Android Meta</span>
-            <span class="font-mono text-emerald-400 font-semibold">Configured</span>
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-gpt-text truncate">Student VA</p>
+            <p class="text-[10px] text-gpt-muted truncate">VAsaBukid Cohort • Free</p>
           </div>
         </div>
-
-        <div class="pt-1 flex gap-2">
-          <button onclick="openInstallModal()" class="tactile flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            <i class="ph-bold ph-download-simple"></i> Add to Home Screen Guide
-          </button>
-          <button onclick="toggleManifestPreview()" class="tactile px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition" title="Inspect manifest.json">
-            <i class="ph-bold ph-code"></i>
-          </button>
-        </div>
-
-        <!-- Collapsible JSON Manifest Preview -->
-        <pre id="manifest-code-box" class="hidden bg-slate-950 text-emerald-300 p-3 rounded-xl text-[10px] font-mono overflow-x-auto border border-slate-800 leading-relaxed"></pre>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         STICKY BOTTOM NAVIGATION BAR
-         ========================================================= -->
-    <nav class="bg-white border-t border-slate-200/90 px-2 pt-1.5 pb-safe shrink-0 z-20">
-      <div class="grid grid-cols-4 gap-1">
-        <button onclick="switchTab('chat')" data-tab="chat" class="nav-btn tactile flex flex-col items-center justify-center py-1.5 rounded-2xl text-brand-950 bg-indigo-50/80 transition">
-          <i class="ph-fill ph-chat-teardrop-text text-xl mb-0.5 text-indigo-600"></i>
-          <span class="text-[11px] font-bold">Coach Chat</span>
-        </button>
-
-        <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn tactile flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-slate-800 transition">
-          <i class="ph ph-chart-line-up text-xl mb-0.5"></i>
-          <span class="text-[11px] font-medium">My Progress</span>
-        </button>
-
-        <button onclick="switchTab('plan')" data-tab="plan" class="nav-btn tactile relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-slate-800 transition">
-          <span id="nav-plan-badge" class="absolute top-1 right-5 w-2 h-2 rounded-full bg-emerald-500"></span>
-          <i class="ph ph-check-square-offset text-xl mb-0.5"></i>
-          <span class="text-[11px] font-medium">Study Plan</span>
-        </button>
-
-        <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn tactile flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-slate-800 transition">
-          <i class="ph ph-user-circle text-xl mb-0.5"></i>
-          <span class="text-[11px] font-medium">Profile</span>
+        <button onclick="openRoadmapModal()" title="Roadmap & Settings" class="p-1.5 rounded-lg text-gpt-muted hover:text-gpt-text">
+          <i class="ph ph-gear text-lg"></i>
         </button>
       </div>
-    </nav>
+    </div>
+  </aside>
 
-    <!-- =========================================================
-         PWA "ADD TO HOME SCREEN" MODAL (Android & iOS Guides)
-         ========================================================= -->
-    <div id="install-modal" class="hidden absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity">
-      <div class="bg-white w-full rounded-t-3xl sm:rounded-3xl p-5 pb-safe shadow-2xl border border-slate-200 max-h-[88%] overflow-y-auto space-y-4 tab-view">
-        <!-- Modal Header -->
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-brand-950 text-emerald-400 flex items-center justify-center shadow-sm shrink-0">
-              <i class="ph-fill ph-sparkle text-2xl"></i>
+  <!-- =========================================================
+       MAIN CONTENT AREA (ChatGPT Clean White Canvas)
+       ========================================================= -->
+  <main class="flex-1 flex flex-col h-[100dvh] min-w-0 bg-white relative">
+
+    <!-- TOP HEADER BAR (Mirrors Reference Screenshot) -->
+    <header class="h-14 pt-safe px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 bg-white/95 backdrop-blur-xs z-20">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <!-- Mobile & Desktop Sidebar Open Button -->
+        <button id="open-sidebar-btn" onclick="toggleSidebar(true)" aria-label="Open menu" class="p-2 rounded-xl text-gpt-muted hover:text-gpt-text hover:bg-gpt-pill transition md:hidden">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+
+        <!-- Title Dropdown with Coach Details Popover -->
+        <div class="relative">
+          <button onclick="toggleAboutPopover()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-gpt-pill transition text-left max-w-[230px] sm:max-w-none">
+            <span class="text-[15px] font-semibold text-gpt-text truncate">30-Day VA Roadmap by VAsaBukid</span>
+            <i class="ph ph-caret-down text-xs text-gpt-muted shrink-0"></i>
+          </button>
+
+          <!-- Coach Details Dropdown Popover -->
+          <div id="about-popover" class="hidden absolute left-0 mt-1.5 w-80 bg-white rounded-2xl border border-gpt-border shadow-popover p-4 z-50 animate-enter">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-full bg-bukid-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <i class="ph-fill ph-compass text-2xl text-bukid-200"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-gpt-text">30-Day VA Roadmap</h4>
+                <p class="text-xs text-gpt-muted">Created by <strong class="text-gpt-text">Elizabeth Dimaano</strong> (VAsaBukid)</p>
+              </div>
             </div>
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900">Install Coach Alex AI</h3>
-              <p class="text-xs text-slate-500">Add to your Home Screen for a full-screen app experience</p>
+            <p class="mt-2.5 text-xs text-gpt-muted leading-relaxed">
+              Practical, step-by-step Taglish & English coaching designed for aspiring and growing Filipino Virtual Assistants.
+            </p>
+            <div class="mt-3 pt-3 border-t border-gpt-border flex items-center justify-between text-xs">
+              <button onclick="toggleAboutPopover(); openRoadmapModal();" class="font-semibold text-bukid-700 hover:underline flex items-center gap-1">
+                <i class="ph-bold ph-check-square-offset"></i> View 30-Day Checklist
+              </button>
+              <button onclick="toggleAboutPopover(); startNewChat();" class="font-medium text-gpt-muted hover:text-gpt-text">
+                Reset Chat
+              </button>
             </div>
           </div>
-          <button onclick="closeInstallModal()" class="tactile w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
-            <i class="ph-bold ph-x text-sm"></i>
-          </button>
         </div>
+      </div>
 
-        <!-- OS Switcher Pills -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-2xl">
-          <button id="os-tab-ios" onclick="switchInstallOS('ios')" class="py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center justify-center gap-1.5 transition">
-            <i class="ph-fill ph-apple-logo text-base"></i> iOS (Safari)
-          </button>
-          <button id="os-tab-android" onclick="switchInstallOS('android')" class="py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition">
-            <i class="ph-fill ph-android-logo text-base text-emerald-600"></i> Android (Chrome)
-          </button>
-        </div>
+      <!-- Top Right Utility Buttons (Mirrors 'Free offer' placement in reference) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openRoadmapModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-gpt-text bg-gpt-pill hover:bg-gpt-pillHover transition">
+          <i class="ph-fill ph-map-trifold text-bukid-600 text-sm"></i>
+          <span>My 30-Day Plan</span>
+        </button>
 
-        <!-- iOS Instructions -->
-        <div id="install-steps-ios" class="space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-            <p class="text-xs text-slate-700 leading-relaxed pt-0.5">
-              Open this web app in <strong>Apple Safari</strong> on your iPhone or iPad.
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
-            <p class="text-xs text-slate-700 leading-relaxed pt-0.5">
-              Tap the <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-white border border-slate-200 rounded font-semibold text-indigo-600"><i class="ph-bold ph-export"></i> Share</span> button in the bottom toolbar.
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-            <p class="text-xs text-slate-700 leading-relaxed pt-0.5">
-              Scroll down and tap <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-slate-200 rounded font-semibold text-slate-900"><i class="ph-bold ph-plus-square"></i> Add to Home Screen</span>, then tap <strong>Add</strong>.
-            </p>
-          </div>
-        </div>
-
-        <!-- Android Instructions -->
-        <div id="install-steps-android" class="hidden space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-            <p class="text-xs text-slate-700 leading-relaxed pt-0.5">
-              Open this page in <strong>Google Chrome</strong> on your Android device.
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
-            <p class="text-xs text-slate-700 leading-relaxed pt-0.5">
-              Tap the <span class="inline-flex items-center px-1.5 py-0.5 bg-white border border-slate-200 rounded font-semibold text-slate-900"><i class="ph-bold ph-dots-three-vertical"></i> Menu</span> icon in the top-right corner.
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-            <p class="text-xs text-slate-700 leading-relaxed pt-0.5">
-              Select <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-slate-200 rounded font-semibold text-emerald-700"><i class="ph-bold ph-device-mobile"></i> Install App</span> or <strong>Add to Home screen</strong> to launch standalone.
-            </p>
-          </div>
-        </div>
-
-        <button onclick="simulateNativeInstall()" class="tactile w-full py-3 rounded-2xl bg-brand-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-sm transition">
-          Got it! Simulate Installed Mode
+        <button onclick="openInstallModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-blue-600 bg-blue-50/80 hover:bg-blue-100/80 transition">
+          <i class="ph-bold ph-download-simple text-sm"></i>
+          <span>Install App</span>
         </button>
       </div>
-    </div>
+    </header>
 
     <!-- =========================================================
-         CUSTOM MODAL FOR ADDING A STUDY TASK (No browser prompt())
+         STATE A: EMPTY / WELCOME HERO SCREEN (Exact Reference Layout)
          ========================================================= -->
-    <div id="task-modal" class="hidden absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4 tab-view">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-slate-900">New Study Milestone</h3>
-          <button onclick="closeTaskModal()" class="text-slate-400 hover:text-slate-700 p-1">
-            <i class="ph-bold ph-x"></i>
+    <div id="welcome-screen" class="flex-1 overflow-y-auto px-4 flex flex-col items-center justify-center">
+      <div class="w-full max-w-[720px] flex flex-col items-center text-center my-auto py-6 animate-enter">
+        
+        <!-- Circular VAsaBukid Coach Badge -->
+        <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full p-0.5 bg-gradient-to-b from-bukid-500 to-bukid-800 shadow-sm mb-4">
+          <div class="w-full h-full rounded-full bg-bukid-700 flex flex-col items-center justify-center relative overflow-hidden border-2 border-white">
+            <!-- Scenic Bukid / Sunrise SVG Badge -->
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="50" fill="#1B4332"/>
+              <circle cx="72" cy="28" r="10" fill="#F4D35E" fill-opacity="0.9"/>
+              <path d="M0 72C22 58 42 64 62 72C78 78 90 68 100 62V100H0V72Z" fill="#2D6A4F"/>
+              <path d="M0 82C30 74 55 86 100 76V100H0V82Z" fill="#40916C"/>
+              <text x="50" y="42" text-anchor="middle" fill="#D8F3DC" font-family="Inter, sans-serif" font-weight="800" font-size="13" letter-spacing="0.5">30-DAY</text>
+              <text x="50" y="62" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="22">VA</text>
+              <text x="50" y="76" text-anchor="middle" fill="#B7E4C7" font-family="Inter, sans-serif" font-weight="700" font-size="9">VAsaBukid</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Main Title & Author Subtitle -->
+        <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-gpt-text">
+          30-Day VA Roadmap by VAsaBukid
+        </h1>
+        <p class="mt-1 text-sm text-gpt-muted font-normal">
+          By Elizabeth Dimaano
+        </p>
+
+        <!-- Description -->
+        <p class="mt-3.5 max-w-[540px] text-sm sm:text-[15px] text-gpt-muted leading-relaxed">
+          Your personalized Taglish or English AI coach for choosing a VA niche, building skills, creating sample work and a portfolio, and becoming client-ready through a practical 30-day roadmap.
+        </p>
+
+        <!-- 4 Conversation Starter Pills (Arranged cleanly like reference screenshot) -->
+        <div class="mt-6 w-full max-w-[640px] flex flex-col items-center gap-2.5">
+          <!-- Row 1: Primary Starter Pill -->
+          <button onclick="triggerStarter('START HERE: Create my personalized 30-day VA roadmap.')" class="px-4 py-2.5 rounded-full bg-gpt-pill hover:bg-gpt-pillHover active:scale-[0.99] text-[13px] sm:text-sm text-gpt-text font-normal transition border border-transparent hover:border-gpt-border">
+            START HERE: Create my personalized 30-day VA roadmap.
+          </button>
+
+          <!-- Row 2: Two Side-by-Side Pills on Desktop/Tablet, Stacked on Narrow Mobile -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button onclick="triggerStarter('Analyze this VA job post before I apply.')" class="px-4 py-2.5 rounded-full bg-gpt-pill hover:bg-gpt-pillHover active:scale-[0.99] text-[13px] sm:text-sm text-gpt-text font-normal transition border border-transparent hover:border-gpt-border">
+              Analyze this VA job post before I apply.
+            </button>
+            <button onclick="triggerStarter('Make my VA resume ATS-friendly.')" class="px-4 py-2.5 rounded-full bg-gpt-pill hover:bg-gpt-pillHover active:scale-[0.99] text-[13px] sm:text-sm text-gpt-text font-normal transition border border-transparent hover:border-gpt-border">
+              Make my VA resume ATS-friendly.
+            </button>
+          </div>
+
+          <!-- Row 3: Fourth Pill -->
+          <button onclick="triggerStarter('I’m already a VA. Help me increase my value and rates.')" class="px-4 py-2.5 rounded-full bg-gpt-pill hover:bg-gpt-pillHover active:scale-[0.99] text-[13px] sm:text-sm text-gpt-text font-normal transition border border-transparent hover:border-gpt-border">
+            I’m already a VA. Help me increase my value and rates.
           </button>
         </div>
-        <form onsubmit="submitNewTask(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Task Title</label>
-            <input id="new-task-title" type="text" required placeholder="e.g., Practice 10 Stoichiometry problems" class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Estimated Focus Time</label>
-            <select id="new-task-duration" class="w-full text-sm px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 outline-none">
-              <option value="10 mins">10 mins • Quick Drill</option>
-              <option value="20 mins" selected>20 mins • Deep Focus</option>
-              <option value="30 mins">30 mins • Practice Set</option>
-            </select>
-          </div>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="closeTaskModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel</button>
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-950 text-white font-bold text-xs">Add to Plan</button>
-          </div>
-        </form>
+
+        <!-- Centered Floating Composer Slot (Moves to bottom when chat starts) -->
+        <div id="welcome-composer-slot" class="w-full max-w-[680px] mt-7"></div>
       </div>
     </div>
 
     <!-- =========================================================
-         SUBTLE TOAST NOTIFICATION (Replaces alert())
+         STATE B: ACTIVE CHAT CONVERSATION STREAM
          ========================================================= -->
-    <div id="toast-notification" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 absolute bottom-20 left-4 right-4 z-50 flex justify-center">
-      <div class="bg-slate-900/95 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-slate-700/70">
-        <i class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
-        <span id="toast-message">Action completed</span>
+    <div id="chat-stream-container" class="hidden flex-1 overflow-y-auto px-4 sm:px-6 pt-4 pb-6 scroll-smooth">
+      <div id="chat-messages" class="max-w-[768px] mx-auto space-y-6">
+        <!-- Messages rendered dynamically -->
       </div>
     </div>
 
+    <!-- =========================================================
+         BOTTOM DOCKED COMPOSER SLOT (Visible during Active Chat)
+         ========================================================= -->
+    <div id="bottom-composer-slot" class="hidden w-full px-3 sm:px-6 pb-safe pt-2 bg-gradient-to-t from-white via-white to-white/80 shrink-0">
+      <div id="bottom-composer-inner" class="max-w-[768px] mx-auto"></div>
+      <p class="text-center text-[11px] text-gpt-muted mt-2">
+        VAsaBukid AI Coach can make mistakes. Always tailor templates to your authentic VA skills.
+      </p>
+    </div>
+
+    <!-- =========================================================
+         REUSABLE FLOATING CHATGPT-STYLE COMPOSER BOX
+         ========================================================= -->
+    <div id="floating-composer" class="w-full bg-white rounded-[24px] border border-gpt-border shadow-composer px-4 pt-3.5 pb-2.5 transition-all focus-within:border-neutral-300">
+      <!-- Attachment Chip Preview (Shown when user attaches Resume/Job Post) -->
+      <div id="attachment-preview" class="hidden mb-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-bukid-50 border border-bukid-200 text-xs text-bukid-800">
+        <i id="attachment-icon" class="ph-fill ph-file-pdf text-bukid-600 text-sm"></i>
+        <span id="attachment-label" class="font-medium truncate max-w-[220px]">Resume_VA_2026.pdf</span>
+        <button type="button" onclick="clearAttachment()" class="text-bukid-600 hover:text-bukid-900 ml-1">
+          <i class="ph-bold ph-x text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Auto-Expanding Textarea -->
+      <textarea
+        id="composer-textarea"
+        rows="1"
+        placeholder="Ask your VA Coach (Taglish or English)..."
+        oninput="handleTextareaInput(this)"
+        onkeydown="handleComposerKeydown(event)"
+        class="w-full resize-none border-0 bg-transparent text-[15px] text-gpt-text placeholder-gpt-muted focus:outline-none max-h-36 leading-relaxed"
+      ></textarea>
+
+      <!-- Bottom Toolbar Inside Composer -->
+      <div class="mt-2 flex items-center justify-between gap-2">
+        <!-- Left Toolbar: '+' Attachment Menu + Mini Brand Pill -->
+        <div class="flex items-center gap-1.5 min-w-0 relative">
+          <button type="button" onclick="toggleAttachMenu()" aria-label="Attach context" class="w-8 h-8 rounded-full flex items-center justify-center text-gpt-text hover:bg-gpt-pill transition shrink-0">
+            <i class="ph ph-plus text-lg"></i>
+          </button>
+
+          <!-- Attachment Popup Menu -->
+          <div id="attach-menu" class="hidden absolute bottom-11 left-0 w-60 bg-white rounded-2xl border border-gpt-border shadow-popover p-1.5 z-40 animate-enter">
+            <button type="button" onclick="attachContextItem('Resume_Elizabeth_Sample.pdf', 'ph-file-pdf', 'Please review and make my attached VA resume ATS-friendly:')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-gpt-text hover:bg-gpt-pill transition text-left">
+              <i class="ph-fill ph-file-pdf text-rose-500 text-base"></i>
+              <span>Upload Resume PDF</span>
+            </button>
+            <button type="button" onclick="attachContextItem('Client_Job_Post.txt', 'ph-briefcase', 'Analyze this VA job post for red flags, green flags, and a cover letter hook:')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-gpt-text hover:bg-gpt-pill transition text-left">
+              <i class="ph-fill ph-briefcase text-blue-600 text-base"></i>
+              <span>Paste VA Job Post</span>
+            </button>
+            <button type="button" onclick="attachContextItem('Portfolio_Sample_Work.link', 'ph-folder-star', 'Critique my VA sample work and suggest how to present it to clients:')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-gpt-text hover:bg-gpt-pill transition text-left">
+              <i class="ph-fill ph-folder-star text-bukid-600 text-base"></i>
+              <span>Upload Sample Work</span>
+            </button>
+          </div>
+
+          <!-- Compact Brand Pill (Matches '30-Day VA Ro...' badge in screenshot) -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gpt-pill/70 text-xs text-gpt-muted select-none truncate">
+            <span class="w-4 h-4 rounded-full bg-bukid-700 text-white text-[8px] font-extrabold flex items-center justify-center shrink-0">VA</span>
+            <span class="truncate max-w-[115px] sm:max-w-[160px] font-medium text-gpt-text/80">30-Day VA Roadmap</span>
+          </div>
+        </div>
+
+        <!-- Right Toolbar: Language/Coach Mode Selector + Mic + Send Button -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Language / Mode Dropdown -->
+          <div class="relative">
+            <button type="button" onclick="toggleModeMenu()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium text-gpt-muted hover:text-gpt-text hover:bg-gpt-pill transition">
+              <span id="current-mode-label">Taglish</span>
+              <i class="ph ph-caret-down text-[11px]"></i>
+            </button>
+
+            <div id="mode-menu" class="hidden absolute bottom-10 right-0 w-44 bg-white rounded-2xl border border-gpt-border shadow-popover p-1.5 z-40 animate-enter">
+              <button type="button" onclick="setCoachMode('Taglish')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gpt-text hover:bg-gpt-pill transition">
+                <span>🇵🇭 Taglish Mode</span>
+                <i id="check-Taglish" class="ph-bold ph-check text-bukid-600"></i>
+              </button>
+              <button type="button" onclick="setCoachMode('English')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gpt-text hover:bg-gpt-pill transition">
+                <span>🌐 English Mode</span>
+                <i id="check-English" class="ph-bold ph-check text-bukid-600 hidden"></i>
+              </button>
+              <button type="button" onclick="setCoachMode('Strict Coach')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-gpt-text hover:bg-gpt-pill transition">
+                <span>🎯 Strict Coach</span>
+                <i id="check-Strict Coach" class="ph-bold ph-check text-bukid-600 hidden"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Microphone Button -->
+          <button type="button" id="mic-btn" onclick="toggleVoiceInput()" title="Voice Input" class="w-8 h-8 rounded-full flex items-center justify-center text-gpt-text hover:bg-gpt-pill transition">
+            <i class="ph ph-microphone text-lg"></i>
+          </button>
+
+          <!-- Circular Send Button (Mirrors blue/dark upward arrow button) -->
+          <button
+            type="button"
+            id="send-btn"
+            onclick="submitMessage()"
+            aria-label="Send message"
+            class="w-8 h-8 rounded-full bg-blue-300 text-white flex items-center justify-center transition-colors cursor-not-allowed"
+          >
+            <i class="ph-bold ph-arrow-up text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       INTERACTIVE 30-DAY VA ROADMAP DRAWER / MODAL
+       ========================================================= -->
+  <div id="roadmap-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl border border-gpt-border shadow-2xl max-h-[90dvh] flex flex-col overflow-hidden animate-enter">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-gpt-border flex items-center justify-between gap-3 bg-bukid-50/60">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-bukid-700 text-white flex items-center justify-center shrink-0">
+            <i class="ph-fill ph-map-trifold text-xl text-bukid-200"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-gpt-text">My 30-Day VA Roadmap</h3>
+            <p class="text-xs text-gpt-muted">VAsaBukid Client-Readiness Checklist</p>
+          </div>
+        </div>
+        <button onclick="closeRoadmapModal()" class="w-8 h-8 rounded-full bg-white border border-gpt-border text-gpt-muted hover:text-gpt-text flex items-center justify-center">
+          <i class="ph-bold ph-x text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Progress Summary Strip -->
+      <div class="px-5 py-3 bg-white border-b border-gpt-border flex items-center justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span class="text-bukid-700" id="modal-progress-label">4 of 16 Milestones Completed</span>
+            <span class="text-bukid-700" id="modal-progress-pct">25%</span>
+          </div>
+          <div class="w-full h-2 bg-gpt-pill rounded-full overflow-hidden">
+            <div id="modal-progress-bar" class="h-full bg-bukid-600 rounded-full transition-all duration-500" style="width: 25%"></div>
+          </div>
+        </div>
+        <button onclick="askCoachAboutNextMilestone()" class="shrink-0 px-3 py-1.5 rounded-xl bg-bukid-700 hover:bg-bukid-800 text-white text-xs font-semibold transition">
+          Coach Me Next →
+        </button>
+      </div>
+
+      <!-- Weekly Milestones List -->
+      <div id="roadmap-weeks-container" class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
   </div>
 
   <!-- =========================================================
-       APPLICATION LOGIC & INTERACTIVITY
+       PWA "ADD TO HOME SCREEN" MODAL (iOS Safari & Android Chrome)
+       ========================================================= -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-gpt-border shadow-2xl p-5 pb-safe space-y-4 animate-enter">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-bukid-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <span class="font-extrabold text-sm">30D VA</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-gpt-text">Install VAsaBukid VA Coach</h3>
+            <p class="text-xs text-gpt-muted">Add to your Home Screen — no ChatGPT app needed</p>
+          </div>
+        </div>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-gpt-pill hover:bg-gpt-pillHover text-gpt-muted flex items-center justify-center">
+          <i class="ph-bold ph-x text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Native Install Button (Shown if browser supports beforeinstallprompt) -->
+      <button id="native-install-trigger" onclick="triggerNativePWAInstall()" class="hidden w-full py-3 rounded-2xl bg-bukid-700 hover:bg-bukid-800 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+        <i class="ph-bold ph-download-simple text-base"></i>
+        <span>Install App Directly Now</span>
+      </button>
+
+      <!-- Platform Switcher Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-gpt-pill rounded-2xl">
+        <button id="tab-ios" onclick="switchInstallGuide('ios')" class="py-2 rounded-xl text-xs font-semibold bg-white text-gpt-text shadow-2xs flex items-center justify-center gap-1.5 transition">
+          <i class="ph-fill ph-apple-logo text-base"></i> iOS (Safari)
+        </button>
+        <button id="tab-android" onclick="switchInstallGuide('android')" class="py-2 rounded-xl text-xs font-medium text-gpt-muted hover:text-gpt-text flex items-center justify-center gap-1.5 transition">
+          <i class="ph-fill ph-android-logo text-base text-bukid-600"></i> Android (Chrome)
+        </button>
+      </div>
+
+      <!-- iOS Safari Steps -->
+      <div id="guide-ios" class="space-y-3 bg-gpt-sidebar p-4 rounded-2xl border border-gpt-border">
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-bukid-700 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+          <p class="text-xs text-gpt-text leading-relaxed pt-0.5">
+            Open this web app using <strong>Safari</strong> on your iPhone or iPad.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-bukid-700 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+          <p class="text-xs text-gpt-text leading-relaxed pt-0.5">
+            Tap the <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-gpt-border rounded font-semibold text-blue-600"><i class="ph-bold ph-export"></i> Share</span> icon at the bottom of your screen.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-bukid-700 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+          <p class="text-xs text-gpt-text leading-relaxed pt-0.5">
+            Scroll down and tap <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-gpt-border rounded font-semibold text-gpt-text"><i class="ph-bold ph-plus-square"></i> Add to Home Screen</span>, then tap <strong>Add</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Android Chrome Steps -->
+      <div id="guide-android" class="hidden space-y-3 bg-gpt-sidebar p-4 rounded-2xl border border-gpt-border">
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-bukid-700 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+          <p class="text-xs text-gpt-text leading-relaxed pt-0.5">
+            Open this web app in <strong>Google Chrome</strong> on your Android phone.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-bukid-700 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+          <p class="text-xs text-gpt-text leading-relaxed pt-0.5">
+            Tap the <span class="inline-flex items-center px-1.5 py-0.5 bg-white border border-gpt-border rounded font-semibold text-gpt-text"><i class="ph-bold ph-dots-three-vertical"></i> Menu</span> icon in the top-right corner.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-bukid-700 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+          <p class="text-xs text-gpt-text leading-relaxed pt-0.5">
+            Tap <span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-gpt-border rounded font-semibold text-bukid-700"><i class="ph-bold ph-device-mobile"></i> Install App</span> or <strong>Add to Home screen</strong>.
+          </p>
+        </div>
+      </div>
+
+      <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-2xl bg-gpt-pill hover:bg-gpt-pillHover text-gpt-text font-semibold text-xs transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-250 fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-neutral-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <i class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
+    <span id="toast-text">Saved to your 30-Day Roadmap</span>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
        ========================================================= -->
   <script>
-    // State Management
-    const appState = {
-      activeTab: 'chat',
-      coachTone: 'Socratic',
-      baseReadiness: 80,
-      tasks: [
-        { id: 1, title: 'Morning Concept Warm-up: Rate Laws', duration: '10 mins', tag: 'Completed', done: true },
-        { id: 2, title: 'Review Polar Protic vs Aprotic Solvents', duration: '15 mins', tag: 'High Priority', done: true },
-        { id: 3, title: '5-Question SN1/SN2 Mechanism Drill', duration: '15 mins', tag: 'Weak Topic', done: false },
-        { id: 4, title: 'Summarize Key Takeaways with Coach Alex', duration: '10 mins', tag: 'Reflection', done: false }
-      ]
+    // Default 30-Day VA Roadmap Data (Persisted in localStorage)
+    const DEFAULT_ROADMAP = [
+      {
+        week: "Week 1 • Niche Clarity & VA Mindset",
+        days: "Days 1–7",
+        tasks: [
+          { id: "w1_1", text: "Audit transferable skills & pick 1 core VA niche", done: true },
+          { id: "w1_2", text: "Set up professional Gmail, Google Workspace & Calendly", done: true },
+          { id: "w1_3", text: "Define target client avatar & service packages", done: true },
+          { id: "w1_4", text: "Write Taglish/English elevator pitch", done: true }
+        ]
+      },
+      {
+        week: "Week 2 • Core Tools & Workflows",
+        days: "Days 8–14",
+        tasks: [
+          { id: "w2_1", text: "Master Notion / ClickUp task management basics", done: false },
+          { id: "w2_2", text: "Practice Inbox Zero & Calendar management simulation", done: false },
+          { id: "w2_3", text: "Create 2 standard operating procedures (SOPs)", done: false },
+          { id: "w2_4", text: "Complete Canva & AI productivity workflow drill", done: false }
+        ]
+      },
+      {
+        week: "Week 3 • Sample Work & Portfolio",
+        days: "Days 15–21",
+        tasks: [
+          { id: "w3_1", text: "Build 3 realistic sample projects for chosen niche", done: false },
+          { id: "w3_2", text: "Assemble 1-page Canva or Notion VA Portfolio", done: false },
+          { id: "w3_3", text: "Optimize ATS-friendly VA Resume (1-page format)", done: false },
+          { id: "w3_4", text: "Record 60-second Loom intro video", done: false }
+        ]
+      },
+      {
+        week: "Week 4 • Outreach & Discovery Calls",
+        days: "Days 22–30",
+        tasks: [
+          { id: "w4_1", text: "Optimize OnlineJobs.ph, Upwork & LinkedIn profiles", done: false },
+          { id: "w4_2", text: "Send 5 personalized value-first proposals daily", done: false },
+          { id: "w4_3", text: "Practice Discovery Call Q&A with VAsaBukid AI", done: false },
+          { id: "w4_4", text: "Prepare onboarding checklist for first paying client", done: false }
+        ]
+      }
+    ];
+
+    const STATE = {
+      mode: "Taglish",
+      isChatActive: false,
+      attachedContext: null,
+      sessions: [
+        { id: "s1", title: "30-Day VA Roadmap Setup" }
+      ],
+      roadmap: JSON.parse(localStorage.getItem("vasabukid_roadmap_v1")) || DEFAULT_ROADMAP
     };
 
-    // Detect OS automatically for the PWA Install Modal
-    function detectMobileOS() {
-      const ua = navigator.userAgent || navigator.vendor || window.opera;
-      if (/android/i.test(ua)) return 'android';
-      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return 'ios';
-      return 'ios';
+    // Initialize Layout & State
+    document.addEventListener("DOMContentLoaded", () => {
+      mountComposer("welcome-composer-slot");
+      renderHistorySidebar();
+      renderRoadmapModal();
+      updateProgressWidgets();
+
+      // Auto-detect iOS vs Android for Install Modal
+      const isAndroid = /android/i.test(navigator.userAgent);
+      switchInstallGuide(isAndroid ? "android" : "ios");
+    });
+
+    // Move floating composer cleanly between Welcome Hero and Bottom Chat Dock
+    function mountComposer(targetSlotId) {
+      const composer = document.getElementById("floating-composer");
+      const targetSlot = document.getElementById(targetSlotId);
+      if (composer && targetSlot && composer.parentElement !== targetSlot) {
+        targetSlot.appendChild(composer);
+      }
     }
 
-    // Initialize App on Load
-    document.addEventListener('DOMContentLoaded', () => {
-      renderStudyPlan();
-      switchInstallOS(detectMobileOS());
+    // Sidebar Toggle
+    function toggleSidebar(forceState) {
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isOpen = typeof forceState === "boolean" ? forceState : sidebar.classList.contains("-translate-x-full");
 
-      // Populate Manifest JSON inspector
-      const manifestBox = document.getElementById('manifest-code-box');
-      if (manifestBox && window.__PWA_MANIFEST__) {
-        manifestBox.textContent = JSON.stringify(window.__PWA_MANIFEST__, null, 2);
+      if (isOpen) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
       }
+    }
 
-      // Check standalone display mode
-      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-        document.getElementById('pwa-install-banner').classList.add('hidden');
-        document.getElementById('display-mode-text').textContent = 'standalone (installed)';
+    // Popovers & Menus
+    function toggleAboutPopover() {
+      document.getElementById("about-popover").classList.toggle("hidden");
+    }
+
+    function toggleAttachMenu() {
+      document.getElementById("mode-menu").classList.add("hidden");
+      document.getElementById("attach-menu").classList.toggle("hidden");
+    }
+
+    function toggleModeMenu() {
+      document.getElementById("attach-menu").classList.add("hidden");
+      document.getElementById("mode-menu").classList.toggle("hidden");
+    }
+
+    // Close popovers when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#about-popover") && !e.target.closest("[onclick='toggleAboutPopover()']")) {
+        document.getElementById("about-popover").classList.add("hidden");
+      }
+      if (!e.target.closest("#attach-menu") && !e.target.closest("[onclick='toggleAttachMenu()']")) {
+        document.getElementById("attach-menu").classList.add("hidden");
+      }
+      if (!e.target.closest("#mode-menu") && !e.target.closest("[onclick='toggleModeMenu()']")) {
+        document.getElementById("mode-menu").classList.add("hidden");
       }
     });
 
-    // Tab Navigation Handler
-    function switchTab(tabName) {
-      appState.activeTab = tabName;
-
-      // Hide all views
-      const views = ['chat', 'progress', 'plan', 'profile'];
-      views.forEach(v => {
-        const el = document.getElementById(`view-${v}`);
-        if (el) {
-          if (v === tabName) {
-            el.classList.remove('hidden');
-            // Re-trigger subtle animation
-            el.classList.remove('tab-view');
-            void el.offsetWidth;
-            el.classList.add('tab-view');
-          } else {
-            el.classList.add('hidden');
-          }
-        }
+    // Switch Coach Mode (Taglish / English / Strict Coach)
+    function setCoachMode(mode) {
+      STATE.mode = mode;
+      document.getElementById("current-mode-label").textContent = mode;
+      ["Taglish", "English", "Strict Coach"].forEach(m => {
+        const check = document.getElementById(`check-${m}`);
+        if (check) check.classList.toggle("hidden", m !== mode);
       });
+      document.getElementById("mode-menu").classList.add("hidden");
+      showToast(`Coach mode switched to ${mode}`);
+    }
 
-      // Update Bottom Nav Styles
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isTarget = btn.getAttribute('data-tab') === tabName;
-        const icon = btn.querySelector('i');
-        const label = btn.querySelector('span:last-child');
+    // Attachment Simulation
+    function attachContextItem(filename, iconClass, starterText) {
+      STATE.attachedContext = filename;
+      document.getElementById("attach-menu").classList.add("hidden");
+      document.getElementById("attachment-label").textContent = filename;
+      document.getElementById("attachment-icon").className = `ph-fill ${iconClass} text-bukid-600 text-sm`;
+      document.getElementById("attachment-preview").classList.remove("hidden");
 
-        if (isTarget) {
-          btn.classList.add('text-brand-950', 'bg-indigo-50/80');
-          btn.classList.remove('text-slate-500');
-          icon.classList.replace('ph', 'ph-fill');
-          icon.classList.add('text-indigo-600');
-          label.classList.replace('font-medium', 'font-bold');
-        } else {
-          btn.classList.remove('text-brand-950', 'bg-indigo-50/80');
-          btn.classList.add('text-slate-500');
-          icon.classList.replace('ph-fill', 'ph');
-          icon.classList.remove('text-indigo-600');
-          label.classList.replace('font-bold', 'font-medium');
-        }
-      });
+      const textarea = document.getElementById("composer-textarea");
+      if (!textarea.value.trim()) {
+        textarea.value = starterText + " ";
+      }
+      handleTextareaInput(textarea);
+      textarea.focus();
+    }
 
-      if (tabName === 'chat') {
-        scrollChatToBottom();
+    function clearAttachment() {
+      STATE.attachedContext = null;
+      document.getElementById("attachment-preview").classList.add("hidden");
+    }
+
+    // Simulated Voice Input
+    let isRecording = false;
+    function toggleVoiceInput() {
+      const micBtn = document.getElementById("mic-btn");
+      const textarea = document.getElementById("composer-textarea");
+      isRecording = !isRecording;
+
+      if (isRecording) {
+        micBtn.classList.add("bg-rose-100", "text-rose-600");
+        showToast("Listening... Speak in Taglish or English");
+        setTimeout(() => {
+          if (!isRecording) return;
+          isRecording = false;
+          micBtn.classList.remove("bg-rose-100", "text-rose-600");
+          textarea.value = "Gusto ko maging Executive VA pero wala pa akong experience. Saan ako magsisimula?";
+          handleTextareaInput(textarea);
+          textarea.focus();
+        }, 2000);
+      } else {
+        micBtn.classList.remove("bg-rose-100", "text-rose-600");
       }
     }
 
-    // =========================================================
-    // AI COACH CHAT INTERACTIONS
-    // =========================================================
-    function handleSendMessage(e) {
-      e.preventDefault();
-      const input = document.getElementById('chat-input');
-      const text = input.value.trim();
+    // Textarea & Send Button State
+    function handleTextareaInput(el) {
+      const sendBtn = document.getElementById("send-btn");
+      const hasText = el.value.trim().length > 0;
+
+      if (hasText) {
+        sendBtn.classList.remove("bg-blue-300", "cursor-not-allowed");
+        sendBtn.classList.add("bg-gpt-text", "hover:bg-neutral-800", "cursor-pointer");
+      } else {
+        sendBtn.classList.add("bg-blue-300", "cursor-not-allowed");
+        sendBtn.classList.remove("bg-gpt-text", "hover:bg-neutral-800", "cursor-pointer");
+      }
+    }
+
+    function handleComposerKeydown(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        submitMessage();
+      }
+    }
+
+    // Start New Chat (Returns to Clean Welcome Hero)
+    function startNewChat() {
+      STATE.isChatActive = false;
+      clearAttachment();
+      document.getElementById("chat-messages").innerHTML = "";
+      document.getElementById("chat-stream-container").classList.add("hidden");
+      document.getElementById("bottom-composer-slot").classList.add("hidden");
+      document.getElementById("welcome-screen").classList.remove("hidden");
+      mountComposer("welcome-composer-slot");
+
+      const textarea = document.getElementById("composer-textarea");
+      textarea.value = "";
+      handleTextareaInput(textarea);
+      toggleSidebar(false);
+    }
+
+    // Trigger Conversation Starter Pill
+    function triggerStarter(promptText) {
+      const textarea = document.getElementById("composer-textarea");
+      textarea.value = promptText;
+      handleTextareaInput(textarea);
+      submitMessage();
+    }
+
+    // Load Preset History Item
+    function loadPresetHistory(topicTitle) {
+      toggleSidebar(false);
+      triggerStarter(`Continue our session on: ${topicTitle}`);
+    }
+
+    // Submit User Message & Transition to Active Chat View
+    function submitMessage() {
+      const textarea = document.getElementById("composer-textarea");
+      const text = textarea.value.trim();
       if (!text) return;
 
-      appendUserMessage(text);
-      input.value = '';
-      triggerCoachReply(text);
+      // Transition from Welcome Screen to Active Chat Feed
+      if (!STATE.isChatActive) {
+        STATE.isChatActive = true;
+        document.getElementById("welcome-screen").classList.add("hidden");
+        document.getElementById("chat-stream-container").classList.remove("hidden");
+        document.getElementById("bottom-composer-slot").classList.remove("hidden");
+        mountComposer("bottom-composer-inner");
+
+        // Add to Today's sidebar history
+        const shortTitle = text.length > 36 ? text.slice(0, 36) + "..." : text;
+        STATE.sessions.unshift({ id: Date.now().toString(), title: shortTitle });
+        renderHistorySidebar();
+      }
+
+      const attachmentUsed = STATE.attachedContext;
+      clearAttachment();
+
+      // Render User Message Bubble
+      appendUserBubble(text, attachmentUsed);
+
+      textarea.value = "";
+      handleTextareaInput(textarea);
+
+      // Show AI Thinking Indicator & Stream Response
+      streamCoachResponse(text);
     }
 
-    function sendQuickPrompt(promptText) {
-      switchTab('chat');
-      appendUserMessage(promptText);
-      triggerCoachReply(promptText);
-    }
+    function appendUserBubble(text, attachmentName) {
+      const feed = document.getElementById("chat-messages");
+      const attachmentBadge = attachmentName
+        ? `<div class="mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-gpt-border text-[11px] font-medium text-bukid-700">
+             <i class="ph-fill ph-paperclip"></i> ${escapeHTML(attachmentName)}
+           </div>`
+        : "";
 
-    function practiceWeakTopic() {
-      switchTab('chat');
-      const prompt = "Help me practice Organic Mechanisms (SN1 vs SN2) step-by-step.";
-      appendUserMessage(prompt);
-      triggerCoachReply(prompt);
-    }
-
-    function appendUserMessage(text) {
-      const container = document.getElementById('chat-messages');
-      const typing = document.getElementById('typing-indicator');
-      const time = getCurrentTime();
-
-      const msgHTML = `
-        <div class="flex items-end justify-end gap-2 tab-view">
-          <div class="max-w-[80%] space-y-1 flex flex-col items-end">
-            <div class="bg-brand-950 text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-sm">
+      const html = `
+        <div class="flex justify-end animate-enter">
+          <div class="max-w-[85%] sm:max-w-[75%] flex flex-col items-end">
+            ${attachmentBadge}
+            <div class="bg-gpt-pill text-gpt-text px-4 py-3 rounded-3xl rounded-br-md text-[15px] leading-relaxed whitespace-pre-wrap">
               ${escapeHTML(text)}
             </div>
-            <span class="text-[10px] text-slate-400 pr-1">You • ${time}</span>
+          </div>
+        </div>
+      `;
+      feed.insertAdjacentHTML("beforeend", html);
+      scrollToBottom();
+    }
+
+    function streamCoachResponse(prompt) {
+      const feed = document.getElementById("chat-messages");
+      const responseId = "ai-msg-" + Date.now();
+
+      // Create AI Row with VAsaBukid Circular Avatar + Typing Dots
+      const skeletonHTML = `
+        <div id="${responseId}" class="flex items-start gap-3.5 animate-enter">
+          <div class="w-8 h-8 rounded-full bg-bukid-700 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+            <span class="text-[10px] font-extrabold">VA</span>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-gpt-text">VAsaBukid Coach</span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-bukid-50 text-bukid-700 border border-bukid-200/70">${STATE.mode}</span>
+            </div>
+            <div class="ai-content text-[15px] text-gpt-text leading-relaxed space-y-3">
+              <div class="inline-flex items-center gap-1.5 py-2">
+                <span class="typing-dot w-2 h-2 rounded-full bg-bukid-600"></span>
+                <span class="typing-dot w-2 h-2 rounded-full bg-bukid-600"></span>
+                <span class="typing-dot w-2 h-2 rounded-full bg-bukid-600"></span>
+              </div>
+            </div>
           </div>
         </div>
       `;
 
-      typing.insertAdjacentHTML('beforebegin', msgHTML);
-      scrollChatToBottom();
-    }
+      feed.insertAdjacentHTML("beforeend", skeletonHTML);
+      scrollToBottom();
 
-    function triggerCoachReply(userPrompt) {
-      const typing = document.getElementById('typing-indicator');
-      typing.classList.remove('hidden');
-      typing.classList.add('flex');
-      scrollChatToBottom();
-
-      // Simulate realistic AI thinking delay
+      // Generate Tailored VAsaBukid Response
       setTimeout(() => {
-        typing.classList.add('hidden');
-        typing.classList.remove('flex');
+        const msgContainer = document.querySelector(`#${responseId} .ai-content`);
+        if (!msgContainer) return;
 
-        const replyHTML = generateContextualCoachResponse(userPrompt);
-        const time = getCurrentTime();
-
-        const coachBubble = `
-          <div class="flex items-end gap-2.5 tab-view">
-            <div class="w-7 h-7 rounded-xl bg-brand-950 text-indigo-200 flex items-center justify-center shrink-0 mb-0.5">
-              <i class="ph-fill ph-sparkle text-sm"></i>
-            </div>
-            <div class="max-w-[84%] space-y-1">
-              <div class="bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-soft">
-                ${replyHTML}
-              </div>
-              <span class="text-[10px] text-slate-400 pl-1">Coach Alex (${appState.coachTone}) • ${time}</span>
-            </div>
+        const structuredReply = buildCoachingResponse(prompt, STATE.mode);
+        msgContainer.innerHTML = structuredReply.html + `
+          <div class="pt-2 flex flex-wrap items-center gap-2 border-t border-gpt-border/70">
+            <button onclick="copyResponseText(this)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-gpt-muted hover:text-gpt-text hover:bg-gpt-pill transition">
+              <i class="ph ph-copy text-sm"></i> Copy Guide
+            </button>
+            <button onclick="saveMilestoneFromChat('${escapeAttr(structuredReply.milestoneTitle)}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-bukid-700 bg-bukid-50 hover:bg-bukid-100 transition">
+              <i class="ph-bold ph-plus-circle text-sm"></i> Save to My 30-Day Roadmap
+            </button>
           </div>
         `;
-
-        typing.insertAdjacentHTML('beforebegin', coachBubble);
-        scrollChatToBottom();
-      }, 950);
+        scrollToBottom();
+      }, 850);
     }
 
-    function generateContextualCoachResponse(prompt) {
+    function buildCoachingResponse(prompt, mode) {
       const q = prompt.toLowerCase();
+      const isEnglish = mode === "English";
 
-      if (q.includes('quiz') || q.includes('weak') || q.includes('sn1') || q.includes('sn2')) {
-        return `
-          <p class="font-semibold text-indigo-950 mb-1">⚡ Quick Mastery Check (Question 1/3):</p>
-          <p class="mb-2">You react <strong>2-bromobutane</strong> (a secondary alkyl halide) with <strong>NaCN</strong> in <strong>DMSO</strong> (a polar aprotic solvent). Which mechanism dominates?</p>
-          <div class="grid grid-cols-2 gap-1.5 mt-2">
-            <button onclick="sendQuickPrompt('My answer is SN2 because DMSO is polar aprotic!')" class="tactile py-1.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-xs border border-indigo-200 text-left">A) SN2 Reaction</button>
-            <button onclick="sendQuickPrompt('Is it SN1?')" class="tactile py-1.5 px-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs border border-slate-200 text-left">B) SN1 Reaction</button>
-          </div>
-        `;
+      // 1. Starter Pill 1: Personalized 30-Day VA Roadmap
+      if (q.includes("roadmap") || q.includes("start here")) {
+        return {
+          milestoneTitle: "Finalize 30-Day VA Niche & Weekly Action Plan",
+          html: isEnglish ? `
+            <p>Welcome to <strong>VAsaBukid</strong>! Let's build your practical, zero-fluff <strong>30-Day VA Roadmap</strong> step by step.</p>
+            <div class="p-3.5 rounded-2xl bg-gpt-sidebar border border-gpt-border space-y-2 text-sm">
+              <p class="font-bold text-bukid-700">📅 Your 4-Week Blueprint:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Week 1 (Clarity & Setup):</strong> Choose 1 starter niche (General Admin, Social Media, or Customer Support) and optimize your workspace.</li>
+                <li><strong>Week 2 (Core Tools):</strong> Master Google Workspace, Notion/ClickUp, and Canva with daily 45-minute hands-on drills.</li>
+                <li><strong>Week 3 (Sample Work & Portfolio):</strong> Create 3 realistic client sample outputs and package them in a clean 1-page portfolio.</li>
+                <li><strong>Week 4 (Client Outreach):</strong> Optimize OnlineJobs.ph/LinkedIn and send 5 tailored proposals per day.</li>
+              </ul>
+            </div>
+            <p><strong>Quick Check-in:</strong> What is your current background (e.g., BPO, fresh grad, teacher, admin), and how many hours a day can you dedicate?</p>
+          ` : `
+            <p>Kamusta! Welcome sa <strong>30-Day VA Roadmap by VAsaBukid</strong>! Gagawin nating simple, realistic, at actionable ang journey mo patungo sa unang client mo.</p>
+            <div class="p-3.5 rounded-2xl bg-gpt-sidebar border border-gpt-border space-y-2 text-sm">
+              <p class="font-bold text-bukid-700">🌱 Ang 4-Week VA Gameplan Mo:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Week 1 (Niche & Mindset):</strong> Pili tayo ng 1 focused niche (Admin VA, Social Media, o Customer Support) base sa existing skills mo—no overwhelm!</li>
+                <li><strong>Week 2 (Essential VA Tools):</strong> Hands-on practice sa Google Workspace, Notion/ClickUp, at Canva (45 mins/day).</li>
+                <li><strong>Week 3 (Portfolio & Sample Work):</strong> Gagawa tayo ng 3 sample outputs kahit wala ka pang previous client, plus 1-page ATS resume.</li>
+                <li><strong>Week 4 (Outreach & Discovery Call):</strong> Profile setup sa OLJ/LinkedIn at daily sending ng value-first proposals.</li>
+              </ul>
+            </div>
+            <p><strong>Para ma-customize natin ito ngayon:</strong> Ano ang current work/course background mo, at ilang oras kada araw ang kaya mong ilaan sa pag-aaral?</p>
+          `
+        };
       }
 
-      if (q.includes('my answer is sn2') || q.includes('aprotic')) {
-        return `
-          <p class="font-bold text-emerald-700 mb-1">Spot on, Jamie! 🎯 +2% Readiness Boost</p>
-          <p>Because <strong>DMSO</strong> is polar aprotic, it doesn't cage the <code>CN⁻</code> nucleophile, allowing a strong backside attack in a single <strong>SN2</strong> step!</p>
-          <p class="mt-1.5 text-xs text-slate-500">Want to check off your SN1/SN2 drill in your Study Plan?</p>
-        `;
+      // 2. Starter Pill 2: Analyze VA Job Post
+      if (q.includes("job post") || q.includes("analyze")) {
+        return {
+          milestoneTitle: "Audit Target VA Job Post & Tailor Cover Hook",
+          html: `
+            <p>${isEnglish ? "Smart move! Never apply blindly." : "Magandang habit 'yan! Hindi tayo basta-basta nagpapasa ng generic application."} Here is our <strong>VAsaBukid Job Post Audit Framework</strong>:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <p class="font-bold text-emerald-800 mb-1">✅ Green Flags to Look For</p>
+                <ul class="list-disc pl-4 space-y-1 text-xs text-emerald-950">
+                  <li>Clear tasks & specific tools listed</li>
+                  <li>Transparent hourly/monthly rate</li>
+                  <li>Mentions onboarding or training</li>
+                </ul>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200">
+                <p class="font-bold text-rose-800 mb-1">🚩 Red Flags to Avoid</p>
+                <ul class="list-disc pl-4 space-y-1 text-xs text-rose-950">
+                  <li>"Unpaid trial week" or security deposit</li>
+                  <li>10 different specialist roles in 1 job</li>
+                  <li>Requests Telegram/WhatsApp immediately</li>
+                </ul>
+              </div>
+            </div>
+            <p><strong>Paste the job description below</strong>—hihimayin natin ang requirements at gagawan kita ng customized opening hook!</p>
+          `
+        };
       }
 
-      if (q.includes('goal') || q.includes('plan')) {
-        const doneCount = appState.tasks.filter(t => t.done).length;
-        const total = appState.tasks.length;
-        return `
-          <p class="font-semibold text-indigo-950 mb-1">📋 Today's Goal Snapshot:</p>
-          <p>You've completed <strong>${doneCount} out of ${total}</strong> study milestones today. Finishing your remaining 15-minute mechanism drill will keep your <strong>12-day streak</strong> alive!</p>
-        `;
+      // 3. Starter Pill 3: Make VA Resume ATS-Friendly
+      if (q.includes("resume") || q.includes("ats")) {
+        return {
+          milestoneTitle: "Rewrite VA Resume Using Action-Metric Formula",
+          html: `
+            <p>${isEnglish ? "Let's transform your resume so both ATS software and international clients spot your value in 6 seconds." : "Ayusin natin ang resume mo para pumasa sa ATS software at mapansin agad ng direct clients sa loob ng 6 seconds."}</p>
+            <div class="p-3.5 rounded-2xl bg-gpt-sidebar border border-gpt-border space-y-2 text-sm">
+              <p class="font-bold text-bukid-700">📄 3 Rules for an ATS-Friendly VA Resume:</p>
+              <ol class="list-decimal pl-5 space-y-1.5">
+                <li><strong>Single-Column Clean Layout:</strong> Avoid heavy Canva graphics, skill bars, or multi-column tables that scramble ATS parsers.</li>
+                <li><strong>Keyword Mirroring:</strong> Match exact tool names from the job post (e.g., <em>Google Workspace, Slack, HubSpot, Notion</em>).</li>
+                <li><strong>Result-Driven Bullets:</strong> Use <code>Action Verb + Task + Tool + Outcome</code> (e.g., <em>"Managed 60+ daily customer inquiries via Zendesk with a 98% satisfaction rating"</em>).</li>
+              </ol>
+            </div>
+            <p>I-paste mo lang dito ang current work experience bullets mo, at ire-rewrite ko sila into client-ready VA bullets!</p>
+          `
+        };
       }
 
-      if (q.includes('simply') || q.includes('analogy')) {
-        return `
-          <p class="font-semibold text-indigo-950 mb-1">💡 Simple Real-World Analogy:</p>
-          <p>Think of <strong>SN2</strong> like someone walking through a revolving door right as another person exits—one smooth, simultaneous motion. <strong>SN1</strong> is like waiting for a seat on a bus to open up first before sitting down—two separate steps!</p>
-        `;
+      // 4. Starter Pill 4: Increase Value & Rates
+      if (q.includes("rate") || q.includes("increase") || q.includes("already a va")) {
+        return {
+          milestoneTitle: "Package Retainer Offer & Pitch Rate Increase",
+          html: `
+            <p>${isEnglish ? "Leveling up from task-taker to strategic partner is the fastest way to double your rates." : "Oras na para mag-level up mula sa 'task-taker' papunta sa <strong>proactive systems partner</strong>!"}</p>
+            <div class="p-3.5 rounded-2xl bg-gpt-sidebar border border-gpt-border space-y-2 text-sm">
+              <p class="font-bold text-bukid-700">💎 3 Ways to Raise Your VA Rates:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Productize into Retainer Packages:</strong> Shift from $5/hr tracking to $600–$1,000/mo outcome-based packages.</li>
+                <li><strong>Document SOPs & Automations:</strong> Build Zapier/Make workflows or Notion hubs that save your client 5+ hours weekly.</li>
+                <li><strong>90-Day Value Review Script:</strong> Present a 1-page wins summary before proposing your updated rate tier.</li>
+              </ul>
+            </div>
+            <p>Anong niche mo ngayon at magkano ang current rate mo? Gagawa tayo ng exact rate-increase pitch script para sa'yo.</p>
+          `
+        };
       }
 
-      if (q.includes('motivation') || q.includes('boost')) {
-        return `
-          <p class="font-semibold text-indigo-950 mb-1">🚀 You've got this, Jamie!</p>
-          <p>12 days of consistent focus puts you ahead of 90% of exam takers. Just 15 focused minutes right now builds lasting recall. What's the smallest step we can finish together?</p>
-        `;
-      }
-
-      return `
-        <p>I hear you! Let's break that down based on your <strong>Exam Prep</strong> track.</p>
-        <p class="mt-1.5">Would you like me to turn this into a <strong>3-bullet summary</strong> or test your understanding with a <strong>quick practice question</strong>?</p>
-      `;
+      // Fallback Conversational Coaching Response
+      return {
+        milestoneTitle: "Practice Next VA Action Step from Session",
+        html: isEnglish ? `
+          <p>Great question! As your <strong>VAsaBukid AI Coach</strong>, let's break this down into practical steps you can apply today:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Step 1 (Clarity):</strong> Focus on solving one specific headache for a business owner (time, inbox, leads, or content).</li>
+            <li><strong>Step 2 (Proof of Work):</strong> Create a 1-page sample output demonstrating how you execute that task cleanly.</li>
+            <li><strong>Step 3 (Action):</strong> Share your draft here so we can refine your Taglish/English messaging together.</li>
+          </ul>
+          <p>Would you like me to give you a sample template or a 10-minute practice exercise for this?</p>
+        ` : `
+          <p>Magandang tanong 'yan! Bilang <strong>VAsaBukid AI Coach</strong> mo, gawin nating simple at actionable ang next step mo:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>1. Focus sa Problem-Solving:</strong> Tandaan, binabayaran ang VA para makatipid ng oras ang client—hindi lang para mag-check ng attendance.</li>
+            <li><strong>2. Gawa ng Proof of Work:</strong> Kahit baguhan ka pa, isang malinis na sample output (SOP, calendar setup, o content calendar) ay sapat na para magtiwala ang client.</li>
+            <li><strong>3. I-practice Natin Dito:</strong> I-reply mo lang ang draft mo o specific situation mo, at tutulungan kitang i-polish!</li>
+          </ul>
+          <p>Gusto mo bang bigyan kita ng <strong>10-minute mini-exercise</strong> o <strong>ready-to-use template</strong> para dito?</p>
+        `
+      };
     }
 
-    function scrollChatToBottom() {
-      const container = document.getElementById('chat-messages');
+    // Copy AI Response Text
+    function copyResponseText(btn) {
+      const contentEl = btn.closest(".ai-content");
+      if (!contentEl) return;
+      const textToCopy = contentEl.innerText.replace("Copy Guide", "").replace("Save to My 30-Day Roadmap", "").trim();
+
+      const tempInput = document.createElement("textarea");
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      showToast("Coaching guide copied to clipboard!");
+    }
+
+    // Save Actionable Milestone Directly to 30-Day Roadmap
+    function saveMilestoneFromChat(title) {
+      STATE.roadmap[0].tasks.push({
+        id: "custom_" + Date.now(),
+        text: title,
+        done: false
+      });
+      persistRoadmap();
+      renderRoadmapModal();
+      updateProgressWidgets();
+      showToast("Added to Week 1 of your 30-Day Roadmap!");
+    }
+
+    // =========================================================
+    // 30-DAY ROADMAP CHECKLIST & PROGRESS SYNC
+    // =========================================================
+    function openRoadmapModal() {
+      renderRoadmapModal();
+      document.getElementById("roadmap-modal").classList.remove("hidden");
+    }
+
+    function closeRoadmapModal() {
+      document.getElementById("roadmap-modal").classList.add("hidden");
+    }
+
+    function renderRoadmapModal() {
+      const container = document.getElementById("roadmap-weeks-container");
+      if (!container) return;
+
+      container.innerHTML = STATE.roadmap.map((weekObj, wIdx) => `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-bukid-700">${escapeHTML(weekObj.week)}</h4>
+            <span class="text-[11px] font-medium text-gpt-muted">${escapeHTML(weekObj.days)}</span>
+          </div>
+          <div class="space-y-1.5">
+            ${weekObj.tasks.map((task, tIdx) => `
+              <label onclick="toggleRoadmapTask(${wIdx}, ${tIdx})" class="flex items-start gap-3 p-3 rounded-2xl border ${task.done ? 'bg-bukid-50/50 border-bukid-200/80' : 'bg-white border-gpt-border hover:bg-gpt-sidebar'} cursor-pointer transition select-none">
+                <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${task.done ? 'bg-bukid-600 text-white' : 'border-2 border-neutral-300 bg-white'}">
+                  ${task.done ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                </span>
+                <span class="text-xs sm:text-[13px] leading-snug ${task.done ? 'line-through text-gpt-muted' : 'text-gpt-text font-medium'}">
+                  ${escapeHTML(task.text)}
+                </span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleRoadmapTask(weekIndex, taskIndex) {
+      const task = STATE.roadmap[weekIndex]?.tasks[taskIndex];
+      if (!task) return;
+      task.done = !task.done;
+      persistRoadmap();
+      renderRoadmapModal();
+      updateProgressWidgets();
+      if (task.done) {
+        showToast("Milestone checked off! Readiness increased.");
+      }
+    }
+
+    function persistRoadmap() {
+      try {
+        localStorage.setItem("vasabukid_roadmap_v1", JSON.stringify(STATE.roadmap));
+      } catch (e) {
+        console.warn("Storage fallback:", e);
+      }
+    }
+
+    function updateProgressWidgets() {
+      let total = 0;
+      let done = 0;
+      STATE.roadmap.forEach(w => {
+        w.tasks.forEach(t => {
+          total++;
+          if (t.done) done++;
+        });
+      });
+
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      const currentDay = Math.min(30, Math.max(1, Math.round((pct / 100) * 30) || 1));
+
+      // Sidebar Widget
+      document.getElementById("sidebar-day-label").textContent = `Day ${currentDay} of 30`;
+      document.getElementById("sidebar-readiness-pct").textContent = `${pct}% Ready`;
+      document.getElementById("sidebar-progress-bar").style.width = `${pct}%`;
+      document.getElementById("sidebar-tasks-count").textContent = `${done}/${total} milestones done`;
+
+      // Modal Header Bar
+      document.getElementById("modal-progress-label").textContent = `${done} of ${total} Milestones Completed`;
+      document.getElementById("modal-progress-pct").textContent = `${pct}%`;
+      document.getElementById("modal-progress-bar").style.width = `${pct}%`;
+    }
+
+    function askCoachAboutNextMilestone() {
+      let nextTask = "building my VA sample portfolio";
+      for (const week of STATE.roadmap) {
+        const pending = week.tasks.find(t => !t.done);
+        if (pending) {
+          nextTask = pending.text;
+          break;
+        }
+      }
+      closeRoadmapModal();
+      triggerStarter(`Coach me step-by-step on my next roadmap milestone: "${nextTask}"`);
+    }
+
+    // Render Sidebar Chat History
+    function renderHistorySidebar() {
+      const todayEl = document.getElementById("history-today");
+      if (!todayEl) return;
+
+      todayEl.innerHTML = STATE.sessions.map(s => `
+        <button onclick="loadPresetHistory('${escapeAttr(s.title)}')" class="w-full text-left px-2.5 py-2 rounded-xl text-xs text-gpt-text hover:bg-gpt-hover truncate transition">
+          ${escapeHTML(s.title)}
+        </button>
+      `).join("");
+    }
+
+    // =========================================================
+    // PWA INSTALLATION MODAL HANDLERS
+    // =========================================================
+    function openInstallModal() {
+      const nativeBtn = document.getElementById("native-install-trigger");
+      if (window.deferredInstallPrompt) {
+        nativeBtn.classList.remove("hidden");
+      } else {
+        nativeBtn.classList.add("hidden");
+      }
+      document.getElementById("install-modal").classList.remove("hidden");
+    }
+
+    function closeInstallModal() {
+      document.getElementById("install-modal").classList.add("hidden");
+    }
+
+    function switchInstallGuide(platform) {
+      const iosTab = document.getElementById("tab-ios");
+      const androidTab = document.getElementById("tab-android");
+      const iosGuide = document.getElementById("guide-ios");
+      const androidGuide = document.getElementById("guide-android");
+
+      if (platform === "ios") {
+        iosTab.className = "py-2 rounded-xl text-xs font-semibold bg-white text-gpt-text shadow-2xs flex items-center justify-center gap-1.5 transition";
+        androidTab.className = "py-2 rounded-xl text-xs font-medium text-gpt-muted hover:text-gpt-text flex items-center justify-center gap-1.5 transition";
+        iosGuide.classList.remove("hidden");
+        androidGuide.classList.add("hidden");
+      } else {
+        androidTab.className = "py-2 rounded-xl text-xs font-semibold bg-white text-gpt-text shadow-2xs flex items-center justify-center gap-1.5 transition";
+        iosTab.className = "py-2 rounded-xl text-xs font-medium text-gpt-muted hover:text-gpt-text flex items-center justify-center gap-1.5 transition";
+        androidGuide.classList.remove("hidden");
+        iosGuide.classList.add("hidden");
+      }
+    }
+
+    async function triggerNativePWAInstall() {
+      if (!window.deferredInstallPrompt) return;
+      window.deferredInstallPrompt.prompt();
+      const { outcome } = await window.deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        showToast("VAsaBukid VA Coach installed!");
+        closeInstallModal();
+      }
+      window.deferredInstallPrompt = null;
+    }
+
+    // Utilities
+    function scrollToBottom() {
+      const container = document.getElementById("chat-stream-container");
       if (container) {
         container.scrollTop = container.scrollHeight;
       }
     }
 
-    function getCurrentTime() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
-
     function escapeHTML(str) {
-      return str.replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;'
+      return String(str).replace(/[&<>'"]/g, tag => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "'": "&#39;",
+        '"': "&quot;"
       }[tag]));
     }
 
-    // =========================================================
-    // STUDY PLAN INTERACTIVE CHECKLIST
-    // =========================================================
-    function renderStudyPlan() {
-      const listEl = document.getElementById('study-checklist');
-      if (!listEl) return;
-
-      listEl.innerHTML = appState.tasks.map(task => `
-        <div onclick="toggleTask(${task.id})" class="tactile cursor-pointer bg-white rounded-2xl p-3.5 border ${task.done ? 'border-emerald-200/80 bg-emerald-50/20' : 'border-slate-200/80'} shadow-soft flex items-center gap-3 transition">
-          <button type="button" aria-label="Toggle task" class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition ${task.done ? 'bg-emerald-500 text-white' : 'border-2 border-slate-300 bg-white'}">
-            ${task.done ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
-          </button>
-          <div class="flex-1 min-w-0">
-            <p class="text-[13px] font-semibold truncate ${task.done ? 'line-through text-slate-400' : 'text-slate-900'}">
-              ${escapeHTML(task.title)}
-            </p>
-            <div class="flex items-center gap-2 mt-1">
-              <span class="text-[11px] text-slate-500 inline-flex items-center gap-1">
-                <i class="ph ph-clock"></i> ${task.duration}
-              </span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${task.done ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
-                ${task.done ? 'Done' : task.tag}
-              </span>
-            </div>
-          </div>
-        </div>
-      `).join('');
-
-      updateProgressMetrics();
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
     }
 
-    function toggleTask(id) {
-      const task = appState.tasks.find(t => t.id === id);
-      if (!task) return;
-      task.done = !task.done;
-      renderStudyPlan();
-
-      if (task.done) {
-        showToast('Milestone completed! Readiness updated.');
-      }
-    }
-
-    function updateProgressMetrics() {
-      const total = appState.tasks.length;
-      const done = appState.tasks.filter(t => t.done).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-      // Update Study Plan Card
-      document.getElementById('plan-summary-text').textContent = `${done} of ${total} Milestones Done`;
-      document.getElementById('plan-percent-badge').textContent = `${pct}%`;
-      document.getElementById('plan-progress-bar').style.width = `${pct}%`;
-
-      const encouragement = document.getElementById('plan-encouragement');
-      const navBadge = document.getElementById('nav-plan-badge');
-
-      if (done === total && total > 0) {
-        encouragement.textContent = "All daily goals crushed! Coach Alex has unlocked tomorrow's preview.";
-        navBadge.classList.add('hidden');
-      } else {
-        encouragement.textContent = `${total - done} task(s) remaining today. Keep your momentum going!`;
-        navBadge.classList.remove('hidden');
-      }
-
-      // Dynamically sync Readiness Ring in My Progress Tab
-      const dynamicReadiness = Math.min(99, appState.baseReadiness + done * 2);
-      const readinessText = document.getElementById('readiness-percent');
-      const readinessRing = document.getElementById('readiness-ring');
-
-      if (readinessText && readinessRing) {
-        readinessText.textContent = `${dynamicReadiness}%`;
-        const circumference = 251.2;
-        const offset = circumference - (dynamicReadiness / 100) * circumference;
-        readinessRing.style.strokeDashoffset = offset;
-      }
-    }
-
-    function addCustomTaskPrompt() {
-      document.getElementById('task-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('new-task-title').focus(), 50);
-    }
-
-    function closeTaskModal() {
-      document.getElementById('task-modal').classList.add('hidden');
-      document.getElementById('new-task-title').value = '';
-    }
-
-    function submitNewTask(e) {
-      e.preventDefault();
-      const title = document.getElementById('new-task-title').value.trim();
-      const duration = document.getElementById('new-task-duration').value;
-      if (!title) return;
-
-      appState.tasks.push({
-        id: Date.now(),
-        title,
-        duration,
-        tag: 'Custom Goal',
-        done: false
-      });
-
-      closeTaskModal();
-      renderStudyPlan();
-      showToast('Added new study milestone!');
-    }
-
-    // =========================================================
-    // PWA INSTALL MODAL & PROFILE DIAGNOSTICS
-    // =========================================================
-    function openInstallModal() {
-      document.getElementById('install-modal').classList.remove('hidden');
-    }
-
-    function closeInstallModal() {
-      document.getElementById('install-modal').classList.add('hidden');
-    }
-
-    function dismissInstallBanner() {
-      document.getElementById('pwa-install-banner').classList.add('hidden');
-    }
-
-    function switchInstallOS(os) {
-      const iosTab = document.getElementById('os-tab-ios');
-      const androidTab = document.getElementById('os-tab-android');
-      const iosSteps = document.getElementById('install-steps-ios');
-      const androidSteps = document.getElementById('install-steps-android');
-
-      if (os === 'ios') {
-        iosTab.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center justify-center gap-1.5 transition';
-        androidTab.className = 'py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition';
-        iosSteps.classList.remove('hidden');
-        androidSteps.classList.add('hidden');
-      } else {
-        androidTab.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs flex items-center justify-center gap-1.5 transition';
-        iosTab.className = 'py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5 transition';
-        androidSteps.classList.remove('hidden');
-        iosSteps.classList.add('hidden');
-      }
-    }
-
-    function simulateNativeInstall() {
-      closeInstallModal();
-      dismissInstallBanner();
-      document.getElementById('display-mode-text').textContent = 'standalone (simulated)';
-      showToast('App added to Home Screen! Running standalone.');
-    }
-
-    function toggleManifestPreview() {
-      const box = document.getElementById('manifest-code-box');
-      box.classList.toggle('hidden');
-    }
-
-    function selectCoachTone(btn, tone) {
-      appState.coachTone = tone;
-      document.querySelectorAll('.tone-btn').forEach(b => {
-        b.className = 'tone-btn tactile p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-center transition';
-        b.querySelector('i').classList.replace('text-indigo-600', 'text-slate-500');
-        b.querySelector('span').className = 'text-xs font-semibold text-slate-700 block';
-      });
-
-      btn.className = 'tone-btn tactile p-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-center transition';
-      btn.querySelector('i').classList.replace('text-slate-500', 'text-indigo-600');
-      btn.querySelector('span').className = 'text-xs font-bold text-indigo-950 block';
-
-      showToast(`Coach style set to ${tone}`);
-    }
-
-    // Toast Helper
-    let toastTimeout;
+    let toastTimer;
     function showToast(message) {
-      const toast = document.getElementById('toast-notification');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
-
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2500);
     }
   </script>
 </body>
